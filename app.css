@@ -1,0 +1,330 @@
+/* シリアルスキャナ固有の部品。値は tokens.css の変数だけで指定する。 */
+:root {
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reading {
+  width: 100%;
+  margin-inline: auto;
+}
+
+h1,
+h2 {
+  overflow-wrap: normal;
+  word-break: auto-phrase;
+}
+
+.site-header .container {
+  padding-block: var(--space-2);
+}
+
+.button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.file-button:focus-within {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* カメラ */
+.viewfinder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--text);
+}
+
+.viewfinder video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame {
+  position: absolute;
+  inset-inline: 8%;
+  top: 35%;
+  height: 30%;
+  border: var(--border-strong) solid var(--on-accent);
+  border-radius: var(--radius-control);
+  pointer-events: none;
+}
+
+.viewfinder.live .frame {
+  border-color: var(--accent-soft);
+  animation: pulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.idle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: var(--space-4);
+  color: var(--on-accent);
+  font: var(--weight-regular) var(--type-ui) var(--font);
+  text-align: center;
+}
+
+/* 手入力 */
+.inline {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.inline .input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.success {
+  color: var(--success);
+  font: var(--weight-strong) var(--type-ui) var(--font);
+}
+
+.hint:empty {
+  display: none;
+}
+
+/* コード一覧 */
+.codes {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+  border-block-end: var(--border) solid var(--line);
+  border-radius: var(--radius-tag);
+}
+
+.code-row.selected {
+  background: var(--accent-soft);
+}
+
+.code-row .choice {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--space-2);
+}
+
+.code-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.code-text code {
+  font: var(--weight-strong) var(--type-body) var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* コピーの完了表示 */
+.copy-check {
+  flex: none;
+  width: 0;
+  height: var(--check-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.button.copied,
+.button.copied:hover {
+  background: var(--success);
+  color: var(--on-accent);
+  animation: pop 0.4s ease-out;
+}
+
+.button.copied .copy-check {
+  width: var(--check-size);
+  margin-inline-end: var(--space-2);
+  animation: draw 0.35s 0.05s ease-out forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(0.96);
+  }
+}
+
+/* ダイアログと共有履歴 */
+.dialog {
+  max-height: calc(100% - var(--space-8));
+  overflow: auto;
+}
+
+.peer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.peer-id {
+  color: var(--text-muted);
+  font: var(--weight-regular) var(--type-ui) var(--font-mono);
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  max-height: 30vh;
+  padding: var(--space-3);
+  overflow: auto;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-card);
+  list-style: none;
+  font: var(--weight-strong) var(--type-ui) var(--font-mono);
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.chat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  color: var(--text);
+  font: var(--weight-regular) var(--type-body) var(--font);
+  text-align: start;
+  cursor: pointer;
+}
+
+.chat-row:hover {
+  background: var(--accent-soft);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-button);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--weight-strong);
+}
+
+.chat-row .who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sub {
+  color: var(--text-muted);
+  font: var(--weight-regular) var(--type-ui) var(--font);
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.day {
+  align-self: center;
+  color: var(--text-muted);
+  font: var(--weight-regular) var(--type-ui) var(--font);
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 88%;
+}
+
+.msg.me {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg.you {
+  align-self: flex-start;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--bg-subtle);
+}
+
+.msg.me .bubble {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.bubble ul {
+  list-style: none;
+  font: var(--weight-strong) var(--type-ui) var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+
+  .button.copied .copy-check {
+    stroke-dashoffset: 0;
+  }
+}

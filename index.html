@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja" data-axis="material">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://apis.google.com; worker-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com; frame-src https://serialscan-c526d.firebaseapp.com https://accounts.google.com https://content.googleapis.com; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>シリアルスキャナ</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="app.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="site-name" href="./">シリアルスキャナ</a>
+        <div class="actions" id="account"></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="container section">
+        <div class="reading stack-8">
+          <h1>シリアルコードを読み取る</h1>
+
+          <section class="stack-4" aria-labelledby="scan-title">
+            <h2 id="scan-title">読み取る</h2>
+            <div class="card">
+              <div class="viewfinder" id="finder">
+                <video id="v" playsinline muted aria-label="カメラの映像"></video>
+                <div class="frame" aria-hidden="true"></div>
+                <p class="idle" id="idle">カメラを起動して、シリアルコードを枠に合わせてください。</p>
+              </div>
+              <div class="actions">
+                <button class="button button-primary" type="button" id="start">カメラを起動する</button>
+                <button class="button button-secondary" type="button" id="once" hidden>1回読み取る</button>
+                <button class="button button-secondary" type="button" id="auto" aria-pressed="false" hidden>連続読み取りを始める</button>
+                <label class="button button-secondary file-button" for="file">写真から読み取る</label>
+                <input class="visually-hidden" id="file" type="file" accept="image/*" capture="environment">
+              </div>
+              <p class="hint" id="scan-hint">コードが枠の中で大きく写るようにしてください。</p>
+            </div>
+            <div class="notice" id="status" role="status" hidden>
+              <p class="notice-title" id="status-title"></p>
+              <p id="status-text"></p>
+            </div>
+          </section>
+
+          <section class="stack-4" aria-labelledby="list-title">
+            <h2 id="list-title" tabindex="-1">コード一覧(<span id="cnt">0</span>件)</h2>
+            <form class="stack-2" id="addform" novalidate>
+              <div class="field">
+                <label class="label" for="manual">コードを手入力する</label>
+                <div class="inline">
+                  <input class="input" id="manual" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="addmsg">
+                  <button class="button button-secondary" type="submit">追加する</button>
+                </div>
+                <p class="hint" id="addmsg" role="status"></p>
+              </div>
+            </form>
+            <div class="actions">
+              <button class="button" type="button" id="selall" hidden>すべて選択する</button>
+              <button class="button" type="button" id="clear" hidden>すべて削除する</button>
+            </div>
+            <ul class="codes" id="list"></ul>
+            <p class="hint" id="empty">読み取ったコードがここに並びます。</p>
+            <div class="actions">
+              <button class="button button-primary" type="button" id="copyall"><svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="copylabel">すべてコピーする</span></button>
+              <button class="button button-secondary" type="button" id="share">共有する</button>
+            </div>
+            <div class="field" id="fallback-wrap" hidden>
+              <label class="label" for="fallback">コピー用のコード一覧</label>
+              <textarea class="input" id="fallback" rows="5" readonly></textarea>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p class="text-ui muted reading">コードは端末の中で読み取ります。共有するコードは、送る端末で暗号化してから送ります。</p>
+      </div>
+    </footer>
+
+    <dialog class="dialog" id="clear-dialog" aria-labelledby="clear-title">
+      <form class="stack-6" method="dialog">
+        <div class="stack-2">
+          <h2 id="clear-title">すべてのコードを削除しますか?</h2>
+          <p>一覧のコードがすべて消えます。元に戻せません。</p>
+        </div>
+        <div class="actions actions-end">
+          <button class="button button-secondary" type="submit" value="cancel" autofocus>キャンセル</button>
+          <button class="button button-danger" type="submit" value="delete">すべて削除する</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="tesseract.min.js"></script>
+    <script src="app.js"></script>
+    <script type="module" src="share.js"></script>
+  </body>
+</html>

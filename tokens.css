@@ -1,0 +1,181 @@
+/* D6 トークン。値を直接書いてよいのはこのファイルだけ。 */
+:root {
+  /* 余白: この9段だけ */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+  --space-12: 3rem; /* 48 */
+  --space-16: 4rem; /* 64 */
+  --space-20: 5rem; /* 80 */
+
+  /* 文字: サイズ/行の高さ */
+  --type-h1: 2rem/2.75rem; /* 32/44 */
+  --type-h2: 1.5rem/2.25rem; /* 24/36 */
+  --type-h3: 1.25rem/2rem; /* 20/32 */
+  --type-body: 1rem/1.75rem; /* 16/28 */
+  --type-ui: 0.875rem/1.5rem; /* 14/24 */
+  --type-caption: 0.75rem/1.25rem; /* 12/20 */
+  --weight-regular: 400;
+  --weight-strong: 600;
+
+  /* グリッド */
+  --columns: 4;
+  --gutter: var(--space-4);
+  --margin: var(--space-4);
+  --section: var(--space-12);
+  --hero: var(--space-12);
+  --card-pad: var(--space-4);
+  --width-page: 75rem; /* 1200 */
+  --width-reading: 42rem; /* 672 */
+  --width-form: 30rem; /* 480 */
+
+  /* 部品 */
+  --control-height: 3rem; /* 48 */
+  --check-size: 1.5rem; /* 24 */
+  --border: 1px;
+  --border-strong: 2px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --radius-tag: 4px;
+  --duration: 150ms;
+
+  /* 色: 共通 */
+  --bg: #ffffff;
+  --bg-subtle: #f4f5f7;
+  --text: #1a1c1f;
+  --text-muted: #555a61;
+  --line: #d9dce0;
+  --line-control: #747a82;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --danger-hover: #8c1d18;
+  --danger-soft: #fdecea;
+  --success: #1b6e3c;
+  --success-soft: #e8f5ec;
+  --warning: #7a4b00;
+  --warning-soft: #fff4de;
+  --scrim: rgb(0 0 0 / 0.5);
+
+  /* 日本語フォントの共通部分 */
+  --font-ja: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --columns: 8;
+    --margin: var(--space-6);
+  }
+}
+
+@media (min-width: 840px) {
+  :root {
+    --columns: 12;
+    --gutter: var(--space-6);
+    --margin: var(--space-8);
+    --section: var(--space-16);
+    --hero: var(--space-20);
+    --card-pad: var(--space-6);
+    --type-h1: 2.5rem/3.25rem; /* 40/52 */
+  }
+}
+
+/* 主軸: ここで変えるのは 色・フォント・太さ・角丸・カード だけ */
+:root,
+[data-axis="fluent"] {
+  --accent: #0f6cbd;
+  --accent-hover: #0c5594;
+  --accent-soft: #ebf3fc;
+  --font: "Segoe UI", system-ui, var(--font-ja);
+  --weight-title: 600;
+  --weight-h3: 600;
+  --radius-button: 4px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --radius-dialog: 8px;
+  --card-bg: var(--bg);
+  --card-line: var(--line);
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+[data-axis="apple"] {
+  --accent: #0066cc;
+  --accent-hover: #004f9e;
+  --accent-soft: #e8f2fc;
+  --font: -apple-system, BlinkMacSystemFont, system-ui, var(--font-ja);
+  --weight-title: 700;
+  --weight-h3: 600;
+  --radius-button: 999px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-dialog: 16px;
+  --card-bg: var(--bg-subtle);
+  --card-line: transparent;
+  --card-shadow: none;
+}
+
+[data-axis="material"] {
+  --accent: #6750a4;
+  --accent-hover: #4f378b;
+  --accent-soft: #f3edf7;
+  --font: Roboto, system-ui, var(--font-ja);
+  --weight-title: 400;
+  --weight-h3: 500;
+  --radius-button: 999px;
+  --radius-control: 4px;
+  --radius-card: 12px;
+  --radius-dialog: 28px;
+  --card-bg: var(--bg);
+  --card-line: transparent;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+}
+
+[data-axis="carbon"] {
+  --accent: #0f62fe;
+  --accent-hover: #0043ce;
+  --accent-soft: #edf5ff;
+  --font: "IBM Plex Sans", "IBM Plex Sans JP", system-ui, var(--font-ja);
+  --weight-title: 400;
+  --weight-h3: 400;
+  --radius-button: 0px;
+  --radius-control: 0px;
+  --radius-card: 0px;
+  --radius-dialog: 0px;
+  --card-bg: var(--bg-subtle);
+  --card-line: transparent;
+  --card-shadow: none;
+}
+
+[data-axis="atlassian"] {
+  --accent: #1868db;
+  --accent-hover: #1558bc;
+  --accent-soft: #e9f2fe;
+  --font: "Atlassian Sans", system-ui, var(--font-ja);
+  --weight-title: 700;
+  --weight-h3: 700;
+  --radius-button: 6px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-dialog: 12px;
+  --card-bg: var(--bg);
+  --card-line: var(--line);
+  --card-shadow: none;
+}
+
+[data-axis="ant"] {
+  --accent: #0958d9;
+  --accent-hover: #003eb3;
+  --accent-soft: #e6f4ff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--font-ja);
+  --weight-title: 600;
+  --weight-h3: 600;
+  --radius-button: 6px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --radius-dialog: 8px;
+  --card-bg: var(--bg);
+  --card-line: var(--line);
+  --card-shadow: none;
+}
